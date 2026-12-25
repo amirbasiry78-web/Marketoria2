@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مارکت‌لب | فروش دوره‌های بازاریابی و ابزار تولید محتوا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121827;
+      --surface-2: #182136;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #9aa7bf;
+      --accent: #7c5cff;
+      --accent-2: #00d4b6;
+      --danger: #ff5c7c;
+      --gold: #ffbe3b;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(0, 212, 182, 0.14), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 25, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0f19;
+      font-weight: 900;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 10px 16px;
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5b3df5);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-accent {
+      background: var(--accent-2);
+      color: #071315;
+    }
+    .cart-count {
+      background: var(--gold);
+      color: #111;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.15);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      color: #d6ccff;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent-2), #a58bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--accent-2); }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 { font-size: 1.8rem; font-weight: 800; }
+    .section-head p { color: var(--muted); max-width: 560px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(0, 212, 182, 0.14);
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+    .rating { color: var(--gold); font-size: 0.9rem; font-weight: 700; }
+    .card h3 { font-size: 1.2rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-size: 1.15rem; font-weight: 800; }
+    .card-actions { display: flex; gap: 8px; }
+
+    /* Reviews Box */
+    .reviews-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review-item {
+      background: rgba(11, 15, 25, 0.55);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+    .review-form {
+      display: grid;
+      gap: 8px;
+    }
+    .review-form input,
+    .review-form select,
+    .review-form textarea,
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .review-row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+
+    /* Social & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .socials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .social-link {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* Drawer / Cart */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: flex-end;
+      z-index: 100;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(420px, 100%);
+      background: var(--surface);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-right: 1px solid var(--border);
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-item {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent-2);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s;
+      z-index: 200;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-badge">ML</span>
+        <span>مارکت‌لب</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#courses">دوره‌های بازاریابی</a></li>
+        <li><a href="#tools">ابزار تولید محتوا</a></li>
+        <li><a href="#contact">ارتباط با ما</a></li>
+      </ul>
+      <button class="btn btn-primary" id="openCartBtn">
+        سبد خرید <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">🚀 پلتفرم تخصصی رشد کسب‌وکار و محتوا</div>
+        <h1>دوره‌های کاربردی بازاریابی و <span>ابزارهای حرفه‌ای تولید محتوا</span></h1>
+        <p>
+          مسیر فروش خود را با دوره‌های پروژه‌محور سئو، سوشال مدیا و تبلیغات هوشمند کنید و در کنار آن به ابزارهای آماده طراحی، سناریونویسی و تدوین دسترسی داشته باشید.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#courses">مشاهده دوره‌ها</a>
+          <a class="btn btn-secondary" href="#tools">خرید ابزار محتوا</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>چرا مارکت‌لب؟</h3>
+        <p style="color:var(--muted); font-size:0.92rem; margin-top:6px;">
+          همراه با دسترسی مادام‌العمر، آپدیت رایگان و امکان ثبت نظر واقعی دانشجویان برای هر دوره.
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>+۴,۸۰۰</strong><span>دانشجو</span></div>
+          <div class="stat"><strong>۴.۹/۵</strong><span>میانگین امتیاز</span></div>
+          <div class="stat"><strong>+۲۵</strong><span>ابزار آماده</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="section-head">
+        <div>
+          <h2>دوره‌های آموزشی بازاریابی</h2>
+          <p>هر دوره را انتخاب کنید، به سبد خرید اضافه کنید و در بخش نظرات تجربه کاربران را بخوانید یا نظر خود را ثبت کنید.</p>
+        </div>
+        <div class="filters" id="courseFilters">
+          <button class="chip active" data-filter="all">همه</button>
+          <button class="chip" data-filter="سئو">سئو و محتوا</button>
+          <button class="chip" data-filter="سوشال">سوشال مدیا</button>
+          <button class="chip" data-filter="تبلیغات">تبلیغات و قیف</button>
+        </div>
+      </div>
+      <div class="grid" id="coursesGrid"></div>
+    </section>
+
+    <section id="tools">
+      <div class="section-head">
+        <div>
+          <h2>فروش ابزارهای تولید محتوا</h2>
+          <p>قالب‌ها، پرامپت‌ها، پکیج‌های موشن و دستیارهای آماده برای سرعت بخشیدن به تولید محتوای روزانه.</p>
+        </div>
+      </div>
+      <div class="grid" id="toolsGrid"></div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <h2>ارتباط با ما و شبکه‌های اجتماعی</h2>
+          <p>برای مشاوره خرید سازمانی، پشتیبانی دوره‌ها یا همکاری در شبکه‌های اجتماعی با ما در ارتباط باشید.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="card">
+          <h3>شبکه‌های اجتماعی ما</h3>
+          <p>صفحه‌های رسمی ما را دنبال کنید و نکات کوتاه بازاریابی دریافت نمایید.</p>
+          <div class="socials">
+            <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener">📸 اینستاگرام</a>
+            <a class="social-link" href="https://t.me" target="_blank" rel="noopener">✈️ تلگرام</a>
+            <a class="social-link" href="https://youtube.com" target="_blank" rel="noopener">▶️ یوتیوب</a>
+            <a class="social-link" href="https://linkedin.com" target="_blank" rel="noopener">💼 لینکدین</a>
+          </div>
+        </div>
+        <form class="card contact-form" id="contactForm">
+          <h3>ارسال پیام مستقیم</h3>
+          <input type="text" placeholder="نام و نام خانوادگی" required />
+          <input type="email" placeholder="ایمیل شما" required />
+          <textarea rows="3" placeholder="پیام یا سوال شما..." required></textarea>
+          <button class="btn btn-accent" type="submit">ارسال پیام</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer">
+    <aside class="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>سبد خرید</h3>
+        <button class="btn btn-secondary" id="closeCartBtn">بستن</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div style="border-top:1px solid var(--border); padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+          <span>جمع کل:</span>
+          <strong id="cartTotal">۰ تومان</strong>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" id="checkoutBtn">تکمیل خرید (نسخه نمایشی)</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div class="container">© ۲۰۲۵ مارکت‌لب — آماده انتشار در GitHub Pages</div>
+  </footer>
+
+  <script>
+    const courses = [
+      {
+        id: 'course-seo',
+        title: 'مسترکلاس سئو و بازاریابی محتوایی',
+        category: 'سئو',
+        price: 1850000,
+        desc: 'تحقیق کلمات کلیدی، معماری سایت، لینک‌سازی اصولی و تولید محتوای رتبه‌گیر.'
+      },
+      {
+        id: 'course-social',
+        title: 'رشد ارگانیک اینستاگرام و تیک‌تاک',
+        category: 'سوشال',
+        price: 1490000,
+        desc: 'قلاب‌های وایرال، سناریونویسی ریلز، تقویم محتوایی و تبدیل فالوور به مشتری.'
+      },
+      {
+        id: 'course-ads',
+        title: 'طراحی قیف فروش و تبلیغات پرفروش',
+        category: 'تبلیغات',
+        price: 2200000,
+        desc: 'بهینه‌سازی نرخ تبدیل (CRO)، ریتارگتینگ و تحلیل ROI کمپین‌ها.'
+      }
+    ];
+
+    const tools = [
+      {
+        id: 'tool-prompts',
+        title: 'پکیج ۵۰۰ پرامپت حرفه‌ای تولید محتوا',
+        badge: 'فایل دیجیتال',
+        price: 490000,
+        desc: 'مجموعه پرامپت‌های دسته‌بندی‌شده برای ایده‌پردازی، کپشن‌نویسی و استراتژی کمپین.'
+      },
+      {
+        id: 'tool-motion',
+        title: 'بسته قالب موشن گرافیک ریلز و استوری',
+        badge: 'پریمیر / افتر افکت',
+        price: 890000,
+        desc: '۴۰ قالب آماده با تایپوگرافی فارسی برای معرفی محصول و جذب لید.'
+      },
+      {
+        id: 'tool-planner',
+        title: 'سیستم جامع تقویم محتوایی و CRM',
+        badge: 'قالب آماده',
+        price: 390000,
+        desc: 'مدیریت تولید، انتشار، وضعیت طراح و گزارش عملکرد ماهانه در یک نما.'
+      }
+    ];
+
+    const STORAGE_REVIEWS = 'marketlab_reviews_v1';
+    const STORAGE_CART = 'marketlab_cart_v1';
+
+    const defaultReviews = {
+      'course-seo': [
+        { author: 'سارا رضایی', rating: 5, text: 'بخش تحقیق کلمات کلیدی کاملاً کاربردی و به‌روز بود.' },
+        { author: 'امیر کاظمی', rating: 4, text: 'مثال‌های واقعی باعث شد خیلی سریع پیاده‌سازی کنم.' }
+      ],
+      'course-social': [
+        { author: 'نگار مرادی', rating: 5, text: 'الگوی سناریونویسی ما را در دو هفته متحول کرد.' }
+      ],
+      'course-ads': [
+        { author: 'پویا شریفی', rating: 5, text: 'ارزشش را کاملاً داشت؛ هزینه تبلیغات ما بهینه شد.' }
+      ]
+    };
+
+    let reviews = JSON.parse(localStorage.getItem(STORAGE_REVIEWS) || 'null') || defaultReviews;
+    let cart = JSON.parse(localStorage.getItem(STORAGE_CART) || '[]');
+    let activeFilter = 'all';
+
+    const formatPrice = (num) => num.toLocaleString('fa-IR') + ' تومان';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function saveReviews() {
+      localStorage.setItem(STORAGE_REVIEWS, JSON.stringify(reviews));
+    }
+
+    function saveCart() {
+      localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(item) {
+      const existing = cart.find((x) => x.id === item.id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, title: item.title, price: item.price, qty: 1 });
+      saveCart();
+      showToast(`«${item.title}» به سبد خرید اضافه شد.`);
+    }
+
+    function getAverageRating(courseId) {
+      const list = reviews[courseId] || [];
+      if (!list.length) return 'بدون امتیاز';
+      const avg = (list.reduce((s, r) => s + Number(r.rating), 0) / list.length).toFixed(1);
+      return `★ ${avg} (${list.length} نظر)`;
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      const filtered = activeFilter === 'all' ? courses : courses.filter((c) => c.category === activeFilter);
+
+      grid.innerHTML = filtered.map((course) => {
+        const list = reviews[course.id] || [];
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">${course.category}</span>
+              <span class="rating">${getAverageRating(course.id)}</span>
+            </div>
+            <h3>${course.title}</h3>
+            <p>${course.desc}</p>
+            <div class="price-row">
+              <span class="price">${formatPrice(course.price)}</span>
+              <button class="btn btn-primary" onclick="addCourseToCart('${course.id}')">افزودن به سبد</button>
+            </div>
+
+            <div class="reviews-box">
+              <strong style="font-size:0.9rem;">نظرات دانشجویان این دوره</strong>
+              ${list.length ? list.map((r) => `
+                <div class="review-item">
+                  <div class="review-meta">
+                    <span>${escapeHtml(r.author)}</span>
+                    <span style="color:var(--gold);">${'★'.repeat(r.rating)}</span>
+                  </div>
+                  <div>${escapeHtml(r.text)}</div>
+                </div>
+              `).join('') : '<div style="color:var(--muted); font-size:0.84rem;">اولین نظر را شما ثبت کنید.</div>'}
+
+              <form class="review-form" onsubmit="submitReview(event, '${course.id}')">
+                <div class="review-row">
+                  <input type="text" name="author" placeholder="نام شما" required />
+                  <select name="rating" aria-label="امتیاز">
+                    <option value="5">۵ ستاره</option>
+                    <option value="4">۴ ستاره</option>
+                    <option value="3">۳ ستاره</option>
+                    <option value="2">۲ ستاره</option>
+                    <option value="1">۱ ستاره</option>
+                  </select>
+                </div>
+                <textarea name="text" rows="2" placeholder="نظر خود را درباره این دوره بنویسید..." required></textarea>
+                <button class="btn btn-secondary" type="submit">ثبت نظر برای این دوره</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTools() {
+      const grid = document.getElementById('toolsGrid');
+      grid.innerHTML = tools.map((tool) => `
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">${tool.badge}</span>
+            <span class="rating">تحویل آنی</span>
+          </div>
+          <h3>${tool.title}</h3>
+          <p>${tool.desc}</p>
+          <div class="price-row">
+            <span class="price">${formatPrice(tool.price)}</span>
+            <button class="btn btn-accent" onclick="addToolToCart('${tool.id}')">خرید ابزار</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+      const totalPrice = cart.reduce((s, x) => s + x.price * x.qty, 0);
+
+      countEl.textContent = totalQty.toLocaleString('fa-IR');
+      totalEl.textContent = formatPrice(totalPrice);
+
+      if (!cart.length) {
+        container.innerHTML = '<p style="color:var(--muted);">سبد خرید شما خالی است.</p>';
+        return;
+      }
+
+      container.innerHTML = cart.map((item) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700; font-size:0.92rem;">${escapeHtml(item.title)}</div>
+            <div style="color:var(--muted); font-size:0.82rem;">${item.qty} × ${formatPrice(item.price)}</div>
+          </div>
+          <button class="btn btn-secondary" style="padding:6px 10px;" onclick="removeFromCart('${item.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addCourseToCart = (id) => {
+      const item = courses.find((c) => c.id === id);
+      if (item) addToCart(item);
+    };
+
+    window.addToolToCart = (id) => {
+      const item = tools.find((t) => t.id === id);
+      if (item) addToCart(item);
+    };
+
+    window.removeFromCart = (id) => {
+      cart = cart.filter((x) => x.id !== id);
+      saveCart();
+    };
+
+    window.submitReview = (e, courseId) => {
+      e.preventDefault();
+      const form = e.target;
+      const author = form.author.value.trim();
+      const rating = Number(form.rating.value);
+      const text = form.text.value.trim();
+      if (!author || !text) return;
+
+      reviews[courseId] = reviews[courseId] || [];
+      reviews[courseId].unshift({ author, rating, text });
+      saveReviews();
+      form.reset();
+      renderCourses();
+      showToast('نظر شما با موفقیت ثبت شد.');
+    };
+
+    document.getElementById('courseFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      document.querySelectorAll('#courseFilters .chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderCourses();
+    });
+
+    const drawer = document.getElementById('cartDrawer');
+    document.getElementById('openCartBtn').addEventListener('click', () => drawer.classList.add('open'));
+    document.getElementById('closeCartBtn').addEventListener('click', () => drawer.classList.remove('open'));
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.classList.remove('open'); });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (!cart.length) return showToast('سبد خرید خالی است.');
+      cart = [];
+      saveCart();
+      drawer.classList.remove('open');
+      showToast('سفارش آزمایشی ثبت شد. برای پرداخت واقعی درگاه متصل کنید.');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('پیام شما ثبت شد.');
+    });
+
+    renderCourses();
+    renderTools();
+    renderCart();
+  </script>
+</body>
+</html>
